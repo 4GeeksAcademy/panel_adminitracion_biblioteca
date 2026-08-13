@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Comunitaria Bookshelf | Panel de Administración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-100 text-slate-900">
+    <div class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+      <aside class="border-r border-slate-200 bg-white">
+        <div class="p-6">
+          <h1 class="text-xl font-bold tracking-tight">Comunitaria Bookshelf</h1>
+          <p class="mt-1 text-sm text-slate-600">Panel de administración</p>
+        </div>
+        <nav aria-label="Secciones principales" class="px-3 pb-6">
+          <ul class="space-y-2">
+            <li>
+              <button
+                type="button"
+                data-nav="catalogo"
+                class="nav-btn w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition"
+              >
+                Catálogo de Libros
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav="prestamos"
+                class="nav-btn w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition"
+              >
+                Préstamos Activos
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-nav="socios"
+                class="nav-btn w-full rounded-lg px-4 py-3 text-left text-sm font-medium transition"
+              >
+                Socios
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="p-4 sm:p-6 lg:p-8">
+        <header class="mb-6">
+          <h2 id="section-title" class="text-2xl font-semibold tracking-tight">Catálogo de Libros</h2>
+          <p class="mt-1 text-sm text-slate-600">Consulta y gestión operativa de biblioteca.</p>
+        </header>
+
+        <section id="catalogo" data-section class="space-y-4">
+          <h3 class="text-lg font-semibold">Catálogo de libros</h3>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Título</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Autor</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Género</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Estado</th>
+                    <th scope="col" class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white text-sm">
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Cien años de soledad</td>
+                    <td class="px-4 py-3">Gabriel García Márquez</td>
+                    <td class="px-4 py-3">Realismo mágico</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Disponible</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="catalogo-1" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="catalogo-1">⋮</button>
+                        <div id="catalogo-1" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones libro">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" role="menuitem">Eliminar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">El nombre de la rosa</td>
+                    <td class="px-4 py-3">Umberto Eco</td>
+                    <td class="px-4 py-3">Misterio histórico</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">Prestado</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="catalogo-2" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="catalogo-2">⋮</button>
+                        <div id="catalogo-2" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones libro">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" role="menuitem">Eliminar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">La sombra del viento</td>
+                    <td class="px-4 py-3">Carlos Ruiz Zafón</td>
+                    <td class="px-4 py-3">Novela gótica</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-700">Disponible</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="catalogo-3" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="catalogo-3">⋮</button>
+                        <div id="catalogo-3" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones libro">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" role="menuitem">Eliminar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Pedro Páramo</td>
+                    <td class="px-4 py-3">Juan Rulfo</td>
+                    <td class="px-4 py-3">Novela breve</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">Prestado</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="catalogo-4" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="catalogo-4">⋮</button>
+                        <div id="catalogo-4" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones libro">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" role="menuitem">Eliminar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">1984</td>
+                    <td class="px-4 py-3">George Orwell</td>
+                    <td class="px-4 py-3">Distopía</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Mantenimiento</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="catalogo-5" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="catalogo-5">⋮</button>
+                        <div id="catalogo-5" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones libro">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm text-rose-600 hover:bg-rose-50" role="menuitem">Eliminar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="prestamos" data-section class="hidden space-y-4">
+          <h3 class="text-lg font-semibold">Préstamos activos</h3>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <div class="overflow-x-auto">
+              <table class="min-w-full divide-y divide-slate-200">
+                <thead class="bg-slate-50">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Prestatario</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Libro</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Fecha de préstamo</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Fecha de devolución</th>
+                    <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-600">Estado</th>
+                    <th scope="col" class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 bg-white text-sm">
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Ana Torres</td>
+                    <td class="px-4 py-3">El nombre de la rosa</td>
+                    <td class="px-4 py-3">2026-07-22</td>
+                    <td class="px-4 py-3">2026-08-05</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Vencido</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="prestamo-1" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="prestamo-1">⋮</button>
+                        <div id="prestamo-1" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-52 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones préstamo">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Marcar como devuelto</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Luis Medina</td>
+                    <td class="px-4 py-3">Pedro Páramo</td>
+                    <td class="px-4 py-3">2026-08-01</td>
+                    <td class="px-4 py-3">2026-08-16</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">En curso</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="prestamo-2" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="prestamo-2">⋮</button>
+                        <div id="prestamo-2" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-52 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones préstamo">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Marcar como devuelto</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Marta Gil</td>
+                    <td class="px-4 py-3">La sombra del viento</td>
+                    <td class="px-4 py-3">2026-07-28</td>
+                    <td class="px-4 py-3">2026-08-10</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-rose-100 px-2.5 py-1 text-xs font-semibold text-rose-700">Vencido</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="prestamo-3" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="prestamo-3">⋮</button>
+                        <div id="prestamo-3" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-52 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones préstamo">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Marcar como devuelto</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3 font-medium">Sofía Rivas</td>
+                    <td class="px-4 py-3">Cien años de soledad</td>
+                    <td class="px-4 py-3">2026-08-06</td>
+                    <td class="px-4 py-3">2026-08-20</td>
+                    <td class="px-4 py-3">
+                      <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-700">En curso</span>
+                    </td>
+                    <td class="px-4 py-3 text-right">
+                      <div class="relative inline-block text-left">
+                        <button type="button" data-dropdown-trigger="prestamo-4" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="prestamo-4">⋮</button>
+                        <div id="prestamo-4" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-52 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones préstamo">
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                          <button type="button" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Marcar como devuelto</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="socios" data-section class="hidden space-y-4">
+          <h3 class="text-lg font-semibold">Socios</h3>
+          <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+            <ul class="divide-y divide-slate-100" aria-label="Listado de socios">
+              <li class="flex items-center justify-between gap-4 px-4 py-4">
+                <div>
+                  <p class="font-medium">Camila Ortega</p>
+                  <p class="text-sm text-slate-600">camila.ortega@email.com</p>
+                  <p class="mt-1 text-xs text-slate-500">Préstamos activos: 2</p>
+                </div>
+                <div class="relative inline-block text-left">
+                  <button type="button" data-dropdown-trigger="socio-1" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="socio-1">⋮</button>
+                  <div id="socio-1" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones socio">
+                    <button type="button" data-open-member-modal data-member-name="Camila Ortega" data-member-email="camila.ortega@email.com" data-member-phone="+34 612 345 001" data-member-active-loans="2" data-member-last-loan="2026-08-04" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between gap-4 px-4 py-4">
+                <div>
+                  <p class="font-medium">Javier Salas</p>
+                  <p class="text-sm text-slate-600">javier.salas@email.com</p>
+                  <p class="mt-1 text-xs text-slate-500">Préstamos activos: 1</p>
+                </div>
+                <div class="relative inline-block text-left">
+                  <button type="button" data-dropdown-trigger="socio-2" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="socio-2">⋮</button>
+                  <div id="socio-2" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones socio">
+                    <button type="button" data-open-member-modal data-member-name="Javier Salas" data-member-email="javier.salas@email.com" data-member-phone="+34 612 345 002" data-member-active-loans="1" data-member-last-loan="2026-08-07" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                  </div>
+                </div>
+              </li>
+              <li class="flex items-center justify-between gap-4 px-4 py-4">
+                <div>
+                  <p class="font-medium">Laura Benítez</p>
+                  <p class="text-sm text-slate-600">laura.benitez@email.com</p>
+                  <p class="mt-1 text-xs text-slate-500">Préstamos activos: 3</p>
+                </div>
+                <div class="relative inline-block text-left">
+                  <button type="button" data-dropdown-trigger="socio-3" class="rounded-md px-2 py-1 text-lg leading-none text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" aria-haspopup="menu" aria-expanded="false" aria-controls="socio-3">⋮</button>
+                  <div id="socio-3" data-dropdown-menu class="hidden absolute right-0 z-10 mt-2 w-44 rounded-lg border border-slate-200 bg-white p-1 shadow-lg" role="menu" aria-label="Acciones socio">
+                    <button type="button" data-open-member-modal data-member-name="Laura Benítez" data-member-email="laura.benitez@email.com" data-member-phone="+34 612 345 003" data-member-active-loans="3" data-member-last-loan="2026-08-01" class="block w-full rounded-md px-3 py-2 text-left text-sm hover:bg-slate-100" role="menuitem">Ver detalle</button>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="member-modal" class="fixed inset-0 z-30 hidden" aria-hidden="true">
+      <div class="absolute inset-0 bg-slate-900/50" data-close-modal></div>
+      <div class="relative mx-auto mt-24 w-[92%] max-w-lg rounded-xl border border-slate-200 bg-white shadow-xl" role="dialog" aria-modal="true" aria-labelledby="member-modal-title">
+        <div class="flex items-start justify-between border-b border-slate-200 px-5 py-4">
+          <h4 id="member-modal-title" class="text-lg font-semibold">Detalle de socio</h4>
+          <button type="button" class="rounded-md p-1 text-slate-500 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" data-close-modal aria-label="Cerrar detalle de socio">✕</button>
+        </div>
+        <div class="space-y-3 px-5 py-4 text-sm">
+          <p><span class="font-semibold">Nombre:</span> <span id="modal-member-name"></span></p>
+          <p><span class="font-semibold">Correo:</span> <span id="modal-member-email"></span></p>
+          <p><span class="font-semibold">Teléfono:</span> <span id="modal-member-phone"></span></p>
+          <p><span class="font-semibold">Préstamos activos:</span> <span id="modal-member-active-loans"></span></p>
+          <p><span class="font-semibold">Último préstamo:</span> <span id="modal-member-last-loan"></span></p>
+        </div>
+        <div class="flex justify-end border-t border-slate-200 px-5 py-4">
+          <button type="button" class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-500" data-close-modal>Cerrar</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const navButtons = Array.from(document.querySelectorAll('[data-nav]'));
+      const sections = Array.from(document.querySelectorAll('[data-section]'));
+      const sectionTitle = document.getElementById('section-title');
+      const dropdownTriggers = Array.from(document.querySelectorAll('[data-dropdown-trigger]'));
+      const dropdownMenus = Array.from(document.querySelectorAll('[data-dropdown-menu]'));
+      const modal = document.getElementById('member-modal');
+
+      function closeAllDropdowns() {
+        dropdownMenus.forEach((menu) => menu.classList.add('hidden'));
+        dropdownTriggers.forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+      }
+
+      function setActiveSection(sectionId) {
+        sections.forEach((section) => {
+          section.classList.toggle('hidden', section.id !== sectionId);
+        });
+
+        navButtons.forEach((btn) => {
+          const isActive = btn.dataset.nav === sectionId;
+          btn.classList.toggle('bg-slate-900', isActive);
+          btn.classList.toggle('text-white', isActive);
+          btn.classList.toggle('hover:bg-slate-800', isActive);
+          btn.classList.toggle('text-slate-700', !isActive);
+          btn.classList.toggle('hover:bg-slate-100', !isActive);
+        });
+
+        const active = navButtons.find((btn) => btn.dataset.nav === sectionId);
+        sectionTitle.textContent = active ? active.textContent.trim() : 'Panel';
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveSection(btn.dataset.nav);
+          closeAllDropdowns();
+        });
+      });
+
+      dropdownTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', (event) => {
+          event.stopPropagation();
+          const menuId = trigger.dataset.dropdownTrigger;
+          const menu = document.getElementById(menuId);
+          const wasHidden = menu.classList.contains('hidden');
+
+          closeAllDropdowns();
+
+          if (wasHidden) {
+            menu.classList.remove('hidden');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        const target = event.target;
+        const isDropdownControl = target.closest('[data-dropdown-trigger]') || target.closest('[data-dropdown-menu]');
+        if (!isDropdownControl) {
+          closeAllDropdowns();
+        }
+
+        if (target.matches('[data-open-member-modal]')) {
+          document.getElementById('modal-member-name').textContent = target.dataset.memberName;
+          document.getElementById('modal-member-email').textContent = target.dataset.memberEmail;
+          document.getElementById('modal-member-phone').textContent = target.dataset.memberPhone;
+          document.getElementById('modal-member-active-loans').textContent = target.dataset.memberActiveLoans;
+          document.getElementById('modal-member-last-loan').textContent = target.dataset.memberLastLoan;
+
+          modal.classList.remove('hidden');
+          modal.setAttribute('aria-hidden', 'false');
+          closeAllDropdowns();
+        }
+
+        if (target.matches('[data-close-modal]')) {
+          modal.classList.add('hidden');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeAllDropdowns();
+          modal.classList.add('hidden');
+          modal.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      setActiveSection('catalogo');
+    </script>
+  </body>
+</html>
